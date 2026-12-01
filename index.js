@@ -4,8 +4,12 @@ const app = require('./app.js');
 const mongoose = require('mongoose');
 const port = process.env.PORT || 3977;
 
+if (!process.env.MONGODB_URI) {
+  throw new Error('MONGODB_URI is required');
+}
+
 mongoose.Promise = global.Promise;
-mongoose.connect('mongodb+srv://harvest:easv2020@harvest-app-gupi2.mongodb.net/harvestDB?retryWrites=true&w=majority', {
+mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
   useFindAndModify: false
